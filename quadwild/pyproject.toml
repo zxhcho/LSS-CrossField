@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lss-quadwild"
+version = "0.1.0"
+description = "Optional QuadWild entry. Does not fetch or compile the upstream tree. The cross field is not rotated or scaled."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+lss-cross-to-quad = "cross_to_quad:main"
+
+[tool.setuptools]
+py-modules = ["cross_to_quad"]

@@ -1,0 +1,12 @@
+*.pth
+*.obj
+*.step
+*.npz
+demo/out/
+demo/.quadwild-src/
+data/gear/cases/
+.git
+**/__pycache__
+**/*.pyc
+**/.venv
+**/build

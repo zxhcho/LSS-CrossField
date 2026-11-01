@@ -1,0 +1,53 @@
+# Public gear train and infer config. The data root is not stored here.
+# Pass --data-root or set SINGLEARN_DATA_ROOT. An empty string is not a data root.
+
+device: "cpu"
+
+trainer:
+    type: "SingularityIndex"
+    dataset:
+        type: "GearSingularity"
+        path: ""
+
+infer:
+    type: "SingularityIndex"
+    dataset:
+        type: "GearSingularity"
+        path: ""
+    model:
+        # Place a downloaded weight under models/gear/ and set this path, or pass --weights.
+        path: ""
+        epoch: 100
+
+dataloader:
+    type: "DiffusionNet"
+
+model:
+    type: "SingularityIndexNet"
+    feature_types: ["hks"]
+    in_channels: 16
+    diffusion_net:
+        N_block: 8
+        C_width: 128
+        n_index_classes: 3
+        outputs_at: "vertices"
+
+criterion:
+    types: ["GeodesicRel", "CrossEntropy"]
+    weights: [1.0, 1.0]
+    regular_class: 1
+    geo_eps: 0.01
+
+epoch:
+    n_epoch: 100
+    save_every_epoch: 10
+    evaluate_every_epoch: 10
+
+optimizer:
+    type: "Adam"
+    lr: 1.0e-4
+
+scheduler:
+    type: "StepLR"
+    step_size: 20
+    gamma: 0.5

@@ -1,0 +1,26 @@
+Apache License
+Version 2.0, January 2004
+http://www.apache.org/licenses/
+
+This subdirectory packages extracted compound-gear extensions; it does not
+re-publish the entire upstream geargen source tree.
+
+Upstream:
+  geargen (Apache-2.0)
+  https://github.com/tana/geargen
+
+Extracted extensions in this subdirectory:
+
+  compound constructors create_ring_gear / create_compound_gear
+  singularity patterns gear_singularity_pattern_ring_6 (rule A)
+  and gear_singularity_pattern_ring_7 (rule B)
+  batch / compound / from-STEP CLIs
+  VTK writer used for singularity indices
+
+Involute tooth profiles are not vendored. They are imported at runtime from
+the public package:
+
+  from geargen.profile import involuteProfile
+
+Files in this subdirectory that are derived from geargen
+are licensed under the Apache License, Version 2.0.

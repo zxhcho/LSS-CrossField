@@ -1,0 +1,14 @@
+# vtk DataFile Version 3.0
+illegal closed tetrahedron: index sum 1, 4*chi=8
+ASCII
+DATASET UNSTRUCTURED_GRID
+POINTS 1 double
+1.0 1.0 1.0
+CELLS 1 2
+1 0
+CELL_TYPES 1
+1
+POINT_DATA 1
+SCALARS index double 1
+ LOOKUP_TABLE default
+1.0

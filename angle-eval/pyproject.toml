@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lss-angle-eval"
+version = "0.1.0"
+description = "Triangle-mesh area-weighted mean angle error between predicted and ground-truth cross fields."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = [
+    "numpy",
+    "libigl",
+    "meshio",
+    "tqdm",
+]
+
+[project.scripts]
+measure-angle-loss-vtk = "measure_angle_loss_vtk:main"
+measure-angle-loss-vtk-batch = "measure_angle_loss_vtk_batch:main"
+
+[tool.setuptools]
+py-modules = [
+    "vtk_io",
+    "measure_angle_loss_vtk",
+    "measure_angle_loss_vtk_batch",
+]

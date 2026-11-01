@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lss-supervision-fields"
+version = "0.1.0"
+description = "Geodesic and oversampled index fields from gear meshes and singularity VTK"
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = [
+    "numpy",
+    "libigl",
+    "meshio",
+    "scikit-learn",
+    "tqdm",
+]
+
+[project.scripts]
+lss-geodesic = "npz_geodesic:main"
+lss-sing-index = "npz_sing_index:main"
+lss-pack-fields = "npz_all_diffusion_geodesic_index:main"
+
+[tool.setuptools]
+py-modules = [
+    "vtk_io",
+    "data_root",
+    "npz_geodesic",
+    "npz_sing_index",
+    "npz_all_diffusion_geodesic_index",
+]

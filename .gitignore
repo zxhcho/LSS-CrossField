@@ -1,0 +1,28 @@
+# Build outputs
+build/
+cmake-build-*/
+openspec
+*code-workspace
+.cursor/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+
+# Weights and checkpoints
+*.pt
+*.pth
+*.ckpt
+# Three-case checkpoints. Git LFS tracks data/gear/cases/weights/*.pth.
+!data/gear/cases/weights/*.pth
+
+# Demo outputs
+demo/out/
+# Local QuadWild checkout. docker build clones demo/quadwild-pins.txt.
+demo/.quadwild-src/
+# Downloaded before docker build. See demo/third_party/README.md.
+demo/third_party/ttk-1.4.0-ubuntu-22.04.deb
+demo/third_party/ttk-paraview-v6.1.1-ubuntu-22.04.deb
+demo/third_party/wheels/*.whl

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lss-gear"
+version = "0.1.0"
+description = "Compound-gear geometry and singularity rules A and B"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "geargen",
+    "cadquery>=2.5.2",
+    "meshio",
+    "numpy",
+    "tqdm",
+]
+
+[project.scripts]
+lss-gear-batch = "lss_gear.geargen_batch:main"
+lss-gear-compound = "lss_gear.geargen_compound:main"
+lss-gear-sing-from-step = "lss_gear.gear_sing_from_step:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

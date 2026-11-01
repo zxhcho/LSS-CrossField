@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lss-neural-net"
+version = "0.1.0"
+description = "DiffusionNet singularity prediction for gear train and infer"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = [
+    "torch",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "tqdm",
+    "potpourri3d",
+    "robust_laplacian",
+]
+
+[project.scripts]
+lss-nn = "lss_nn.cli:main"
+lss-nn-cache = "lss_nn.preprocess:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

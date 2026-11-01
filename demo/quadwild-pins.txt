@@ -1,0 +1,21 @@
+# Upstream commits for the QuadWild binary. Do not copy these trees into this repository.
+# docker build clones the URLs below. Do not commit a local checkout.
+# GitHub commits use github.com. Seven lines are not GitHub: OpenMesh, three
+# cmake-library checkouts, CoMISo, CoMISo Base, and Eigen. OpenMesh, CoMISo, and
+# cmake-library are at gitlab.vci.rwth-aachen.de:9000. Eigen is at
+# https://gitlab.com/libeigen/eigen. This file does not point those commits at GitHub.
+. https://github.com/cgg-bern/quadwild-bimdf.git e722c7e961982cf61db7c10812329dd0fc7d60df
+libs/vcglib https://github.com/cnr-isti-vclab/vcglib.git 5cae2abc2f9056785b0537dcbe156c40da2aea20
+libs/xfield_tracer https://github.com/cgg-bern/xfield_tracer_fork 2913b67607a2515bdc8019c582939fb32affbaa0
+libs/satsuma https://github.com/cgg-bern/libsatsuma 4e96979ecb11bbfe8d9c05e8f8be1ecb992ca5fd
+libs/lemon https://github.com/cgg-bern/lemon 3c6aa54c62a9b524bb9502872fa172776c1f8244
+libs/json https://github.com/nlohmann/json.git 55f93686c01528224f448c19128836e7df245f72
+libs/OpenMesh https://gitlab.vci.rwth-aachen.de:9000/OpenMesh/OpenMesh.git 8d527cd1e733889c49d14ebc7a7da9294995b3ef
+libs/OpenMesh/cmake-library https://gitlab.vci.rwth-aachen.de:9000/cmake/cmake-library.git 3eada60fc5ecbc40e297783d43c07c69a57b2ae1
+libs/CoMISo https://gitlab.vci.rwth-aachen.de:9000/CoMISo/CoMISo.git e01896536ddf114fe6287c18f99839768fabbd93
+libs/CoMISo/cmake-library https://gitlab.vci.rwth-aachen.de:9000/cmake/cmake-library.git 9515a4170bc55880e350d9d8ee1af67b77b4147d
+libs/CoMISo/src/Base https://gitlab.vci.rwth-aachen.de:9000/CoMISo/Base.git 4a40a96eef1705a630ffe6d4f38ff721d2606538
+libs/eigen https://gitlab.com/libeigen/eigen.git bc3b39870ecb690a623a3f49149a358b95c5781d
+libs/libigl https://github.com/libigl/libigl.git f68e055b7dfb281489aa4b921fba65686ff4d456
+libs/timekeeper https://github.com/cgg-bern/libTimekeeper f4f486648faac7c740535678b45b387078e26918
+cmake-library https://gitlab.vci.rwth-aachen.de:9000/cmake/cmake-library.git 12377901769280afe687eb3e98e0a02850fabc52

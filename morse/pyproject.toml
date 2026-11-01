@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lss-morse"
+version = "0.1.0"
+description = "Morse–Smale minima and nearest-neighbor index assignment"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = [
+    "numpy",
+    "scikit-learn",
+    "tqdm",
+]
+
+[project.scripts]
+lss-cross-singularity-min = "cross_singularity_min:main"
+lss-cross-singularity-index = "cross_singularity_index:main"
+
+[tool.setuptools]
+py-modules = [
+    "vtk_io",
+    "morse_env",
+    "cross_singularity_min",
+    "cross_singularity_index",
+]
