@@ -1,7 +1,0 @@
-data/gear/cases/obj/*.obj filter=lfs diff=lfs merge=lfs -text
-data/gear/cases/mesh/*.npz filter=lfs diff=lfs merge=lfs -text
-data/gear/cases/op_cache/*.npz filter=lfs diff=lfs merge=lfs -text
-data/gear/cases/feat/hks/*.npz filter=lfs diff=lfs merge=lfs -text
-data/gear/cases/cross_align/gear-a/*.vtk filter=lfs diff=lfs merge=lfs -text
-data/gear/cases/cross_align/gear-b/*.vtk filter=lfs diff=lfs merge=lfs -text
-data/gear/cases/weights/*.pth filter=lfs diff=lfs merge=lfs -text

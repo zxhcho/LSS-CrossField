@@ -11,8 +11,7 @@ Two checks are specified below.
 | Check | Inputs that must already be on the machine | Recorded result |
 |---|---|---|
 | Clone-only | This Git tree, plus the build tools named in each subsection | Fixture numbers and exit behavior in section 2 |
-| Angle tables, 100 samples | This Git tree, plus the Gear-A or Gear-B files in section 3.4. Those 100 inputs are not in the clone | 100 angles in [`reference/gear-a-angles.txt`](reference/gear-a-angles.txt) and [`reference/gear-b-angles.txt`](reference/gear-b-angles.txt) |
-| Three cases | This Git tree, with the Git LFS files in `data/gear/cases/` materialized | The 3 lines in `data/gear/cases/expected-gear-a.txt` and `expected-gear-b.txt` |
+| Angle tables, 100 samples | This Git tree, plus `lss-gear-test/` extracted from `lss-gear-test.tar`. Those 602 files are not in the clone. Member MD5 values are [`../data/gear/MD5SUMS`](../data/gear/MD5SUMS) | 100 angles in [`reference/gear-a-angles.txt`](reference/gear-a-angles.txt) and [`reference/gear-b-angles.txt`](reference/gear-b-angles.txt) |
 
 The angle-table check is inference, Morse extraction, a trivial connection, boundary alignment, and an area-weighted angle in degrees. It does not extract quad meshes. It does not call QuadWild. It does not convert STEP to a triangle mesh.
 
@@ -32,12 +31,12 @@ Building and running this procedure does not use the OpenSpec CLI and does not r
 | `neural-net/configs/gear.yaml` | Yes | Network settings |
 | `docs/reference/gear-a-angles.txt`, `docs/reference/gear-b-angles.txt` | Yes | Recorded host angle tables, 100 lines each |
 | `docs/reference/gear-ab-angles.tsv` | Yes | The same 100 decimals, Gear-A and Gear-B in one table |
-| `data/gear/cases/` | Yes. `.obj`, `.npz`, `.vtk`, and `.pth` are Git LFS | Three samples and the two `model_100.pth` files. The rule is `data/gear/cases/README.md` |
+| `data/gear/MD5SUMS`, `data/gear/lss-gear-test.tar.md5`, `data/gear/README.md` | Yes | Checksums and layout for `lss-gear-test.tar`. The `.obj`, `.npz`, `.vtk`, and `.pth` files are not in Git. The 100 recorded angles are `docs/reference/gear-a-angles.txt` and `docs/reference/gear-b-angles.txt` |
 | `models/gear/singularity_index.pt` | No | Name used by the generic infer example. The angle tables use the `model_100.pth` files in section 3.4, which are also absent |
 | `*.pt`, `*.pth`, `*.ckpt` | Ignored by `.gitignore` | Weights stay outside Git |
 | `demo/out/` | Ignored by `.gitignore` | Demo writes here |
 | `results/gear/` | Directory and `README.md` only | No result files |
-| Inputs for the other 97 samples | Not in this repository | Section 3.4 names the directory layout. Section 3.12 runs the three stored cases |
+| `lss-gear-test.tar` | Not in this repository. Download <https://drive.google.com/file/d/115gzwe1EM1ebaraP0n9I8RoqNy9Dt8PG/view?usp=drive_link> | 100 test meshes, both ground-truth cross fields, `op_cache`, `feat/hks`, mesh npz, and two `model_100.pth` files. Section 3.12 runs that directory |
 
 The compound-gear extension in `gear/` is Apache-2.0 (`gear/NOTICE`). Upstream `geargen` is Apache-2.0. QuadWild is GPLv3 and is off in this procedure (`THIRD_PARTY.md`). The default build does not link CoMISo or libQEx.
 
@@ -190,7 +189,7 @@ In `geargen_batch.py`, test mode draws outer teeth from {10, 12, 14, 16}, inner 
 
 ### 3.4 Files that must be supplied together
 
-`demo/README.md` pairs the inputs as follows. Set `DATA` to the directory that contains both `dataset/` and `train/`. That 100-sample directory stays outside this Git repository. Three samples and the two checkpoints are in [`gear-data.md`](gear-data.md).
+`demo/README.md` pairs the inputs as follows. Set `DATA` to the directory that contains both `dataset/` and `train/`. That directory stays outside this Git repository. The published test slice is `lss-gear-test.tar`, described in [`gear-data.md`](gear-data.md). It is not in this Git tree. Train and evaluate meshes are not in that archive.
 
 | | Gear-A | Gear-B |
 |---|---|---|
@@ -432,7 +431,7 @@ Gear-A prints `1.4312816242645118863`. Replace the path with `docs/reference/gea
 
 `lss-nn --config neural-net/configs/gear.yaml --mode train` reads `{data-root}/train/*.npz` and writes `{data-root}/saved_models/model_{epoch}.pth`. `gear.yaml` does not record a random seed. This document does not use a newly trained file as a substitute for the `model_100.pth` paths in section 3.4.
 
-The generic infer example in `neural-net/README.md` reads `models/gear/singularity_index.pt`. That file is not the Gear-A or Gear-B checkpoint, and it is not in the clone. The two `model_100.pth` files for the three stored cases are `data/gear/cases/weights/gear-a-model_100.pth` and `data/gear/cases/weights/gear-b-model_100.pth`.
+The generic infer example in `neural-net/README.md` reads `models/gear/singularity_index.pt`. That file is not the Gear-A or Gear-B checkpoint, and it is not in the clone. The archive copies are `lss-gear-test/weights/gear-a-model_100.pth` and `lss-gear-test/weights/gear-b-model_100.pth`.
 
 ### 3.11 STEP export does not produce the angle-table inputs
 
@@ -445,48 +444,48 @@ This writes STEP files to `$SINGLEARN_DATA_ROOT/step_<seed>/`, where `<seed>` is
 
 If `--out`, `--base`, and `SINGLEARN_DATA_ROOT` are all unset, `lss-gear-batch` exits non-zero and names those three items.
 
-### 3.12 Three cases stored in the repository
+### 3.12 Test inputs outside the repository
 
-`data/gear/cases/` holds three samples and the two `model_100.pth` files. The `.obj`, `.npz`, `.vtk`, and `.pth` files are Git LFS objects, 20 files, 64,048,384 bytes. The selection rule is `data/gear/cases/README.md`. The SHA256 list is `data/gear/cases/SHA256SUMS`.
+`lss-gear-test.tar` holds the 100 test meshes, Gear-A and Gear-B ground-truth cross fields, `op_cache`, `feat/hks`, mesh npz, and the two `model_100.pth` files. That is 602 files and 1,812,819,808 bytes. The archive is 1,813,340,160 bytes, MD5 `8db84ea9fce08d486ff162cead670956`. None of those binaries are in this Git tree. Download the archive from <https://drive.google.com/file/d/115gzwe1EM1ebaraP0n9I8RoqNy9Dt8PG/view?usp=drive_link>. The member list is [`../data/gear/MD5SUMS`](../data/gear/MD5SUMS). The layout is [`../data/gear/README.md`](../data/gear/README.md).
 
-The full 100-sample record is [`reference/gear-ab-angles.tsv`](reference/gear-ab-angles.tsv). The inputs for the other 97 samples are not in this repository.
+The 100-sample record is [`reference/gear-ab-angles.tsv`](reference/gear-ab-angles.tsv).
 
-From the repository root, after `git lfs pull` if those files are still LFS pointer text:
+Set `TEST` to the extracted `lss-gear-test` directory. From that directory, `md5sum -c MD5SUMS` checks the 602 members. Then, from the repository root:
 
 ```bash
-CASES="$PWD/data/gear/cases"
-mkdir -p demo/out/cases-gear-A
+TEST=/path/to/lss-gear-test
+mkdir -p demo/out/gear-A
 
 python3 demo/run_gear_demo.py \
-  --evaluate "$CASES/obj" \
-  --weights "$CASES/weights/gear-a-model_100.pth" \
-  --obj-dir "$CASES/obj" \
-  --cross-align "$CASES/cross_align/gear-a" \
-  --op-cache "$CASES/op_cache" \
-  --feat "$CASES/feat" \
-  --mesh-npz "$CASES/mesh" \
-  --out demo/out/cases-gear-A \
+  --evaluate "$TEST/obj" \
+  --weights "$TEST/weights/gear-a-model_100.pth" \
+  --obj-dir "$TEST/obj" \
+  --cross-align "$TEST/cross_align/gear-a" \
+  --op-cache "$TEST/op_cache" \
+  --feat "$TEST/feat" \
+  --mesh-npz "$TEST/mesh" \
+  --out demo/out/gear-A \
   --smooth 1e-3
 ```
 
-Gear-B uses `--weights "$CASES/weights/gear-b-model_100.pth"`, `--cross-align "$CASES/cross_align/gear-b"`, and `--out demo/out/cases-gear-B`.
+Gear-B uses `--weights "$TEST/weights/gear-b-model_100.pth"`, `--cross-align "$TEST/cross_align/gear-b"`, and `--out demo/out/gear-B`.
 
-`demo/run_gear_demo.py` sorts stems lexicographically, so the output order is `00002`, `00044`, `00063`. Compare `demo/out/cases-gear-A/angles.txt` with `data/gear/cases/expected-gear-a.txt` by the section 3.9 bound of `1e-4` degrees. The reference file has 3 lines. Gear-B uses `data/gear/cases/expected-gear-b.txt` and `demo/out/cases-gear-B/angles.txt`.
+`demo/run_gear_demo.py` sorts stems lexicographically. Compare `demo/out/gear-A/angles.txt` with `docs/reference/gear-a-angles.txt` by the section 3.9 bound of `1e-4` degrees. The reference file has 100 lines. Gear-B uses `docs/reference/gear-b-angles.txt` and `demo/out/gear-B/angles.txt`. The two Gear columns for one sample are on the same row of `docs/reference/gear-ab-angles.tsv`.
 
-`.dockerignore` excludes `data/gear/cases/`. A Docker run mounts these host directories. Gear-A:
+The archive is outside the Git tree, so `docker build` does not copy it. A Docker run mounts the extracted directories. Gear-A:
 
 ```bash
-CASES="$PWD/data/gear/cases"
-mkdir -p demo/out/cases-gear-A
+TEST=/path/to/lss-gear-test
+mkdir -p demo/out/gear-A
 
 docker run --rm \
-  -v "$CASES/obj":/data/obj:ro \
-  -v "$CASES/cross_align/gear-a":/data/gt:ro \
-  -v "$CASES/op_cache":/data/op:ro \
-  -v "$CASES/feat":/data/feat:ro \
-  -v "$CASES/mesh":/data/mesh:ro \
-  -v "$CASES/weights/gear-a-model_100.pth":/data/weights.pth:ro \
-  -v "$PWD/demo/out/cases-gear-A":/output \
+  -v "$TEST/obj":/data/obj:ro \
+  -v "$TEST/cross_align/gear-a":/data/gt:ro \
+  -v "$TEST/op_cache":/data/op:ro \
+  -v "$TEST/feat":/data/feat:ro \
+  -v "$TEST/mesh":/data/mesh:ro \
+  -v "$TEST/weights/gear-a-model_100.pth":/data/weights.pth:ro \
+  -v "$PWD/demo/out/gear-A":/output \
   lss-gear-demo \
   --evaluate /data/obj \
   --weights /data/weights.pth \
@@ -499,7 +498,7 @@ docker run --rm \
   --smooth 1e-3
 ```
 
-Gear-B replaces the ground-truth mount with `$CASES/cross_align/gear-b`, the weight mount with `$CASES/weights/gear-b-model_100.pth`, and the output directory with `demo/out/cases-gear-B`.
+Gear-B replaces the ground-truth mount with `$TEST/cross_align/gear-b`, the weight mount with `$TEST/weights/gear-b-model_100.pth`, and the output directory with `demo/out/gear-B`.
 
 ## 4. Stop conditions
 

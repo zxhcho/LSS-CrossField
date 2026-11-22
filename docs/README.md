@@ -14,7 +14,7 @@ Step-by-step commands: [`pipeline.md`](pipeline.md).
 
 Reproduction, including the recorded 100-sample angle tables: [`reproduce.md`](reproduce.md). Chinese text of that procedure: [`reproduce.zh-CN.md`](reproduce.zh-CN.md).
 
-Three stored cases and the 100-sample angle table: [`gear-data.md`](gear-data.md). The case binaries are Git LFS. The other 97 samples' inputs stay outside Git.
+The 100 test inputs and the angle table: [`gear-data.md`](gear-data.md). The binaries are not in Git. Checksums are [`../data/gear/MD5SUMS`](../data/gear/MD5SUMS). The per-sample angles are [`reference/gear-ab-angles.tsv`](reference/gear-ab-angles.tsv).
 
 Angle-eval fixture (`pip install -e angle-eval/` first):
 

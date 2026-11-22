@@ -45,7 +45,7 @@ Commands and environment variables are in `docs/pipeline.md`. QuadWild stays off
 
 ## Reproduction
 
-Clone-only checks and the 100-sample Gear-A / Gear-B angle tables are in [`docs/reproduce.md`](docs/reproduce.md). The same procedure in Chinese is [`docs/reproduce.zh-CN.md`](docs/reproduce.zh-CN.md). Commands in both files are the English interface of this repository. The per-sample tables are [`docs/reference/gear-a-angles.txt`](docs/reference/gear-a-angles.txt) and [`docs/reference/gear-b-angles.txt`](docs/reference/gear-b-angles.txt). Three samples and their two checkpoints are Git LFS files under [`data/gear/cases/`](data/gear/cases/). The 100-sample angle table is [`docs/reference/gear-ab-angles.tsv`](docs/reference/gear-ab-angles.tsv). Details are [`docs/gear-data.md`](docs/gear-data.md).
+Clone-only checks and the 100-sample Gear-A / Gear-B angle tables are in [`docs/reproduce.md`](docs/reproduce.md). The same procedure in Chinese is [`docs/reproduce.zh-CN.md`](docs/reproduce.zh-CN.md). Commands in both files are the English interface of this repository. The per-sample tables are [`docs/reference/gear-a-angles.txt`](docs/reference/gear-a-angles.txt) and [`docs/reference/gear-b-angles.txt`](docs/reference/gear-b-angles.txt). The 100 test inputs and their two checkpoints are not in Git. Download `lss-gear-test.tar` from <https://drive.google.com/file/d/115gzwe1EM1ebaraP0n9I8RoqNy9Dt8PG/view?usp=drive_link>. Checksums are [`data/gear/MD5SUMS`](data/gear/MD5SUMS). The 100-sample angle table is [`docs/reference/gear-ab-angles.tsv`](docs/reference/gear-ab-angles.tsv). Details are [`docs/gear-data.md`](docs/gear-data.md).
 
 ## Paths
 

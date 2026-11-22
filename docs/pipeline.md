@@ -116,7 +116,7 @@ python supervision-fields/npz_sing_index.py \
 
 ## 3. Train and infer
 
-The public entry builds `SingularityIndexNet`. `neural-net/configs/gear.yaml` sets `N_block: 8`, `C_width: 128`, 16-dimensional HKS, `λ_geo = λ_index = 1`, and Adam at `1e-4`. The yaml `path` is an empty string and is not a data root. Put weights at `models/gear/singularity_index.pt` before inference. That file is absent from the repository. The Gear-A and Gear-B `model_100.pth` files for the three stored cases are Git LFS files under `data/gear/cases/weights/`. See [`gear-data.md`](gear-data.md).
+The public entry builds `SingularityIndexNet`. `neural-net/configs/gear.yaml` sets `N_block: 8`, `C_width: 128`, 16-dimensional HKS, `λ_geo = λ_index = 1`, and Adam at `1e-4`. The yaml `path` is an empty string and is not a data root. Put weights at `models/gear/singularity_index.pt` before inference. That file is absent from the repository. The Gear-A and Gear-B `model_100.pth` files for the 100 test meshes are in `lss-gear-test.tar`, which is not in this Git repository. See [`gear-data.md`](gear-data.md).
 
 ```bash
 pip install -e neural-net/

@@ -4,7 +4,6 @@
 *.npz
 demo/out/
 demo/.quadwild-src/
-data/gear/cases/
 .git
 **/__pycache__
 **/*.pyc

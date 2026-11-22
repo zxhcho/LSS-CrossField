@@ -91,7 +91,7 @@ env -u SINGLEARN_DATA_ROOT lss-nn --config neural-net/configs/gear.yaml --mode t
 
 ## Infer
 
-Place a trained or downloaded gear weight in `models/gear/`. The expected name is `models/gear/singularity_index.pt`. That file is absent from the repository; `.gitignore` ignores `*.pt`. The Gear-A and Gear-B `model_100.pth` files for the three stored cases are Git LFS files under `data/gear/cases/weights/`. See [`docs/gear-data.md`](../docs/gear-data.md).
+Place a trained or downloaded gear weight in `models/gear/`. The expected name is `models/gear/singularity_index.pt`. That file is absent from the repository; `.gitignore` ignores `*.pt`. The Gear-A and Gear-B `model_100.pth` files for the 100 test meshes are `lss-gear-test/weights/gear-a-model_100.pth` and `lss-gear-test/weights/gear-b-model_100.pth` inside `lss-gear-test.tar`. That archive is not in this Git repository. See [`docs/gear-data.md`](../docs/gear-data.md).
 
 ```bash
 lss-nn --config neural-net/configs/gear.yaml --mode infer \

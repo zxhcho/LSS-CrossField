@@ -82,7 +82,7 @@ python demo/run_gear_demo.py \
 
 For both splits, `op_cache`, `feat`, and `mesh` are `dataset/2_7/predict/npz/op_cache`, `dataset/2_7/predict/npz/feat`, and `dataset/2_7/predict/npz/mesh`. Keep the Gear-A weights with the Gear-A ground-truth directory, and the Gear-B weights with the Gear-B ground-truth directory.
 
-The 100-sample directories stay outside this Git repository. Three samples and the two `model_100.pth` files are in [`data/gear/cases`](../data/gear/cases). The run command is [`docs/gear-data.md`](../docs/gear-data.md).
+The 100 test inputs and the two `model_100.pth` files are in `lss-gear-test.tar`, which is not in this Git repository. Download it from <https://drive.google.com/file/d/115gzwe1EM1ebaraP0n9I8RoqNy9Dt8PG/view?usp=drive_link>. Checksums are [`data/gear/MD5SUMS`](../data/gear/MD5SUMS). The run command is [`docs/gear-data.md`](../docs/gear-data.md).
 
 ## Output
 

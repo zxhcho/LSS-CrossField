@@ -11,8 +11,7 @@
 | 核对 | 机器上必须已经具备的输入 | 记录结果 |
 |---|---|---|
 | 只使用克隆 | 本 Git 树，以及各小节点名的构建工具 | 第 2 节的夹具数值与退出行为 |
-| 角度表，100 个样本 | 本 Git 树，以及第 3.4 节的 Gear-A 或 Gear-B 文件。这 100 份输入不在克隆里 | [`reference/gear-a-angles.txt`](reference/gear-a-angles.txt) 与 [`reference/gear-b-angles.txt`](reference/gear-b-angles.txt) 中的 100 个角度 |
-| 三个样本 | 本 Git 树，且 `data/gear/cases/` 里的 Git LFS 文件已展开 | `data/gear/cases/expected-gear-a.txt` 与 `expected-gear-b.txt` 中的 3 行 |
+| 角度表，100 个样本 | 本 Git 树，以及从 `lss-gear-test.tar` 解压出的 `lss-gear-test/`。这 602 个文件不在克隆里。逐文件 MD5 在 [`../data/gear/MD5SUMS`](../data/gear/MD5SUMS) | [`reference/gear-a-angles.txt`](reference/gear-a-angles.txt) 与 [`reference/gear-b-angles.txt`](reference/gear-b-angles.txt) 中的 100 个角度 |
 
 角度表这一路做的是推理、Morse 提取、平凡联络（trivial connection）、边界对齐，以及以度为单位的面积加权角度。这一路不提取四边形网格，不调用 QuadWild，也不把 STEP 变成三角网格。
 
@@ -32,12 +31,12 @@
 | `neural-net/configs/gear.yaml` | 存在 | 网络设置 |
 | `docs/reference/gear-a-angles.txt`、`docs/reference/gear-b-angles.txt` | 存在 | 记录下来的宿主机角度表，各 100 行 |
 | `docs/reference/gear-ab-angles.tsv` | 存在 | 同一组 100 个十进制数，Gear-A 与 Gear-B 在同一张表 |
-| `data/gear/cases/` | 存在。`.obj`、`.npz`、`.vtk`、`.pth` 走 Git LFS | 三个样本和两份 `model_100.pth`。规则在 `data/gear/cases/README.md` |
+| `data/gear/MD5SUMS`、`data/gear/lss-gear-test.tar.md5`、`data/gear/README.md` | 存在 | `lss-gear-test.tar` 的校验和与目录说明。`.obj`、`.npz`、`.vtk`、`.pth` 不在 Git 里。这 100 个样本的记录角度在 `docs/reference/gear-a-angles.txt` 与 `docs/reference/gear-b-angles.txt` |
 | `models/gear/singularity_index.pt` | 不存在 | 通用推理示例使用的文件名。角度表使用第 3.4 节的 `model_100.pth`，这些文件同样不在仓库里 |
 | `*.pt`、`*.pth`、`*.ckpt` | 被 `.gitignore` 忽略 | 权重留在 Git 之外 |
 | `demo/out/` | 被 `.gitignore` 忽略 | demo 写到这里 |
 | `results/gear/` | 只有目录和 `README.md` | 没有结果文件 |
-| 其余 97 个样本的输入 | 不在本仓库 | 第 3.4 节写出目录布局。第 3.12 节运行仓库里的三个样本 |
+| `lss-gear-test.tar` | 不在本仓库。下载 <https://drive.google.com/file/d/115gzwe1EM1ebaraP0n9I8RoqNy9Dt8PG/view?usp=drive_link> | 100 个测试网格、两套真值十字场、`op_cache`、`feat/hks`、网格 npz，以及两份 `model_100.pth`。第 3.12 节运行这个目录 |
 
 `gear/` 中的复合齿轮扩展为 Apache-2.0（`gear/NOTICE`）。上游 `geargen` 为 Apache-2.0。QuadWild 为 GPLv3，本步骤中关闭（`THIRD_PARTY.md`）。默认构建不链接 CoMISo 或 libQEx。
 
@@ -190,7 +189,7 @@ env -u SINGLEARN_BIN_QUADWILD \
 
 ### 3.4 必须一起提供的文件
 
-`demo/README.md` 把输入配成下面这样。把 `DATA` 设为同时包含 `dataset/` 和 `train/` 的目录。这 100 个样本的目录留在本 Git 仓库之外。三个样本和两份检查点在 [`gear-data.md`](gear-data.md)。
+`demo/README.md` 把输入配成下面这样。把 `DATA` 设为同时包含 `dataset/` 和 `train/` 的目录。这个目录留在本 Git 仓库之外。公开发布的测试切片是 `lss-gear-test.tar`，说明在 [`gear-data.md`](gear-data.md)，不在本 Git 树里。训练集和 evaluate 网格不在这个包里。
 
 | | Gear-A | Gear-B |
 |---|---|---|
@@ -432,7 +431,7 @@ Gear-A 打印 `1.4312816242645118863`。把路径换成 `docs/reference/gear-b-a
 
 `lss-nn --config neural-net/configs/gear.yaml --mode train` 读取 `{data-root}/train/*.npz`，并把权重写到 `{data-root}/saved_models/model_{epoch}.pth`。`gear.yaml` 没有记录随机种子。本文不用新训练出来的文件代替第 3.4 节的 `model_100.pth` 路径。
 
-`neural-net/README.md` 里的通用推理示例读取 `models/gear/singularity_index.pt`。该文件不是 Gear-A 或 Gear-B 的检查点，也不在克隆里。三个已入库样本使用的两份 `model_100.pth` 是 `data/gear/cases/weights/gear-a-model_100.pth` 和 `data/gear/cases/weights/gear-b-model_100.pth`。
+`neural-net/README.md` 里的通用推理示例读取 `models/gear/singularity_index.pt`。该文件不是 Gear-A 或 Gear-B 的检查点，也不在克隆里。归档里的副本是 `lss-gear-test/weights/gear-a-model_100.pth` 和 `lss-gear-test/weights/gear-b-model_100.pth`。
 
 ### 3.11 导出 STEP 不会产生角度表所需的输入
 
@@ -445,48 +444,48 @@ lss-gear-batch --base "$SINGLEARN_DATA_ROOT" --mode test --batch 100
 
 若 `--out`、`--base` 和 `SINGLEARN_DATA_ROOT` 都没有设置，`lss-gear-batch` 以非 0 退出，并写出这三个名字。
 
-### 3.12 放在仓库里的三个样本
+### 3.12 仓库之外的测试输入
 
-`data/gear/cases/` 放三个样本和两份 `model_100.pth`。`.obj`、`.npz`、`.vtk`、`.pth` 是 Git LFS 对象，共 20 个文件、64,048,384 字节。挑选规则在 `data/gear/cases/README.md`。SHA256 清单在 `data/gear/cases/SHA256SUMS`。
+`lss-gear-test.tar` 放 100 个测试网格、Gear-A 与 Gear-B 的真值十字场、`op_cache`、`feat/hks`、网格 npz，以及两份 `model_100.pth`。共 602 个文件、1,812,819,808 字节。tar 文件 1,813,340,160 字节，MD5 为 `8db84ea9fce08d486ff162cead670956`。这些二进制文件都不在本 Git 树里。下载地址是 <https://drive.google.com/file/d/115gzwe1EM1ebaraP0n9I8RoqNy9Dt8PG/view?usp=drive_link>。逐文件清单是 [`../data/gear/MD5SUMS`](../data/gear/MD5SUMS)。目录说明是 [`../data/gear/README.md`](../data/gear/README.md)。
 
-100 个样本的记录表是 [`reference/gear-ab-angles.tsv`](reference/gear-ab-angles.tsv)。其余 97 个样本的输入不在本仓库。
+100 个样本的记录表是 [`reference/gear-ab-angles.tsv`](reference/gear-ab-angles.tsv)。
 
-在仓库根目录执行。若这些文件仍是 LFS 指针文本，先执行 `git lfs pull`。
+把 `TEST` 设为解压后的 `lss-gear-test` 目录。在该目录执行 `md5sum -c MD5SUMS`，核对这 602 个文件。然后在仓库根目录：
 
 ```bash
-CASES="$PWD/data/gear/cases"
-mkdir -p demo/out/cases-gear-A
+TEST=/path/to/lss-gear-test
+mkdir -p demo/out/gear-A
 
 python3 demo/run_gear_demo.py \
-  --evaluate "$CASES/obj" \
-  --weights "$CASES/weights/gear-a-model_100.pth" \
-  --obj-dir "$CASES/obj" \
-  --cross-align "$CASES/cross_align/gear-a" \
-  --op-cache "$CASES/op_cache" \
-  --feat "$CASES/feat" \
-  --mesh-npz "$CASES/mesh" \
-  --out demo/out/cases-gear-A \
+  --evaluate "$TEST/obj" \
+  --weights "$TEST/weights/gear-a-model_100.pth" \
+  --obj-dir "$TEST/obj" \
+  --cross-align "$TEST/cross_align/gear-a" \
+  --op-cache "$TEST/op_cache" \
+  --feat "$TEST/feat" \
+  --mesh-npz "$TEST/mesh" \
+  --out demo/out/gear-A \
   --smooth 1e-3
 ```
 
-Gear-B 改用 `--weights "$CASES/weights/gear-b-model_100.pth"`、`--cross-align "$CASES/cross_align/gear-b"`，以及 `--out demo/out/cases-gear-B`。
+Gear-B 改用 `--weights "$TEST/weights/gear-b-model_100.pth"`、`--cross-align "$TEST/cross_align/gear-b"`，以及 `--out demo/out/gear-B`。
 
-`demo/run_gear_demo.py` 按词法顺序排列样本名，所以输出顺序是 `00002`、`00044`、`00063`。用第 3.9 节的绝对界限 `1e-4` 度，把 `demo/out/cases-gear-A/angles.txt` 与 `data/gear/cases/expected-gear-a.txt` 比较。参考文件有 3 行。Gear-B 使用 `data/gear/cases/expected-gear-b.txt` 和 `demo/out/cases-gear-B/angles.txt`。
+`demo/run_gear_demo.py` 按词法顺序排列样本名。用第 3.9 节的绝对界限 `1e-4` 度，把 `demo/out/gear-A/angles.txt` 与 `docs/reference/gear-a-angles.txt` 比较。参考文件有 100 行。Gear-B 使用 `docs/reference/gear-b-angles.txt` 和 `demo/out/gear-B/angles.txt`。同一样本的两列角度在 `docs/reference/gear-ab-angles.tsv` 的同一行。
 
-`.dockerignore` 排除 `data/gear/cases/`。Docker 运行时从宿主机挂载这些目录。Gear-A：
+这个 tar 在 Git 树之外，所以 `docker build` 不会把它复制进镜像。Docker 运行时从宿主机挂载解压后的目录。Gear-A：
 
 ```bash
-CASES="$PWD/data/gear/cases"
-mkdir -p demo/out/cases-gear-A
+TEST=/path/to/lss-gear-test
+mkdir -p demo/out/gear-A
 
 docker run --rm \
-  -v "$CASES/obj":/data/obj:ro \
-  -v "$CASES/cross_align/gear-a":/data/gt:ro \
-  -v "$CASES/op_cache":/data/op:ro \
-  -v "$CASES/feat":/data/feat:ro \
-  -v "$CASES/mesh":/data/mesh:ro \
-  -v "$CASES/weights/gear-a-model_100.pth":/data/weights.pth:ro \
-  -v "$PWD/demo/out/cases-gear-A":/output \
+  -v "$TEST/obj":/data/obj:ro \
+  -v "$TEST/cross_align/gear-a":/data/gt:ro \
+  -v "$TEST/op_cache":/data/op:ro \
+  -v "$TEST/feat":/data/feat:ro \
+  -v "$TEST/mesh":/data/mesh:ro \
+  -v "$TEST/weights/gear-a-model_100.pth":/data/weights.pth:ro \
+  -v "$PWD/demo/out/gear-A":/output \
   lss-gear-demo \
   --evaluate /data/obj \
   --weights /data/weights.pth \
@@ -499,7 +498,7 @@ docker run --rm \
   --smooth 1e-3
 ```
 
-Gear-B 把真值挂载换成 `$CASES/cross_align/gear-b`，把权重挂载换成 `$CASES/weights/gear-b-model_100.pth`，把输出目录换成 `demo/out/cases-gear-B`。
+Gear-B 把真值挂载换成 `$TEST/cross_align/gear-b`，把权重挂载换成 `$TEST/weights/gear-b-model_100.pth`，把输出目录换成 `demo/out/gear-B`。
 
 ## 4. 停止条件
 
